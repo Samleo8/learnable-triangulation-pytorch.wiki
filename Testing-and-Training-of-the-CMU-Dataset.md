@@ -1,6 +1,6 @@
 ## Overview
 
-The primary purpose of this repository is to extend the capabilities of the algorithm to the CMU dataset, as well as other general datasets. After much work, I have been able to successfully test the dataset based on pre-trained weights from Human3.6M, and the volumetric triangulation algorithm. More discussion and details can be found [here](https://github.com/karfly/learnable-triangulation-pytorch/issues/75) and results [here](CMU_EVAL_RESULTS.md).
+The primary purpose of this repository is to extend the capabilities of the algorithm to the CMU dataset, as well as other general datasets. After much work, I have been able to successfully test the dataset based on pre-trained weights from Human3.6M, and the volumetric triangulation algorithm. More discussion and details can be found [here](https://github.com/karfly/learnable-triangulation-pytorch/issues/75) and results [here](https://github.com/Samleo8/learnable-triangulation-pytorch/wiki/CMU-Dataset-Evaluation-Results).
 
 You can now download pretrained labels and data from my Google drive [here](https://drive.google.com/drive/folders/1WkLo1k-ZLqaWm02alvl82OiuRNWG_7Kq?usp=sharing), with supplementary data and weights from the original author's Google drive [here](https://drive.google.com/open?id=1TGHBfa9LsFPVS5CH6Qkcy5Jr2QsJdPEa).
 
@@ -9,7 +9,7 @@ You can now download pretrained labels and data from my Google drive [here](http
 1. Download and preprocess the dataset by following the instructions in [mvn/datasets/cmu_preprocessing/README.md](https://github.com/Samleo8/learnable-triangulation-pytorch/blob/master/mvn/datasets/cmu_preprocessing/README.md).
 2. The config files can be found at `$THIS_REPOSITORY/experiements/[train|eval]/cmupanoptic`
 3. You can also do a quick evaluation using the provided `./eval_cmu` script
-4. You can view preliminary results [here](CMU_EVAL_RESULTS.md)
+4. You can view preliminary results [here](https://github.com/Samleo8/learnable-triangulation-pytorch/wiki/CMU-Dataset-Evaluation-Results)
 
 **IMPORTANT NOTE:** There is a bug with the old Python version where `multiprocessing` connections are unable to send more than 2 Gb of data. This is fixed in a pull request for new Python versions [here](https://github.com/python/cpython/pull/10305).
 
