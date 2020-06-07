@@ -1,0 +1,1 @@
+Please consult the main [README](https://github.com/Samleo8/learnable-triangulation-pytorch) for even more details!
