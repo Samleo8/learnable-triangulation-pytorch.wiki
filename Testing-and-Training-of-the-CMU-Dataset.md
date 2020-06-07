@@ -1,10 +1,10 @@
-# Overview
+## Overview
 
 The primary purpose of this repository is to extend the capabilities of the algorithm to the CMU dataset, as well as other general datasets. After much work, I have been able to successfully test the dataset based on pre-trained weights from Human3.6M, and the volumetric triangulation algorithm. More discussion and details can be found [here](https://github.com/karfly/learnable-triangulation-pytorch/issues/75) and results [here](CMU_EVAL_RESULTS.md).
 
 You can now download pretrained labels and data from my Google drive [here](https://drive.google.com/drive/folders/1WkLo1k-ZLqaWm02alvl82OiuRNWG_7Kq?usp=sharing), with supplementary data and weights from the original author's Google drive [here](https://drive.google.com/open?id=1TGHBfa9LsFPVS5CH6Qkcy5Jr2QsJdPEa).
 
-# Evaluating (H36M pretrained weights)
+## Evaluating (H36M pretrained weights)
 
 1. Download and preprocess the dataset by following the instructions in [mvn/datasets/cmu_preprocessing/README.md](https://github.com/Samleo8/learnable-triangulation-pytorch/blob/master/mvn/datasets/cmu_preprocessing/README.md).
 2. The config files can be found at `$THIS_REPOSITORY/experiements/[train|eval]/cmupanoptic`
@@ -23,7 +23,7 @@ Therefore, you may possible run into `MemoryError`s if running on Linux machines
 * Otherwise: `/usr/lib/python<python_version>/multiprocessing`*
 
 
-# Model Zoo
+## Model Zoo
 | Model                | Train config                                                                                                                                                  | Eval config                                                                                                                                                 | Weights                                                                                    | Precalculated results                                                                                                                                  | MPJPE (relative to pelvis), mm |
 |----------------------|:--------------------------------------------------------------------------------------------------------------------------------------------------------------|:------------------------------------------------------------------------------------------------------------------------------------------------------------|:------------------------------------------------------------------------------------------:|:------------------------------------------------------------------------------------------------------------------------------------------------------:|-------------------------------:|
 | Algebraic            |         [train/cmu_alg.yaml](https://github.com/Samleo8/learnable-triangulation-pytorch/blob/master/experiments/cmupanoptic/train/cmu_alg.yaml)         |         [eval/cmu_alg.yaml](https://github.com/karfly/learnable-triangulation-pytorch/blob/master/experiments/cmupanoptic/eval/cmu_alg.yaml)         | - | -  | ??                           |
