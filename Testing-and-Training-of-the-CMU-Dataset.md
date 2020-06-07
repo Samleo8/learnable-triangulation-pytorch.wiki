@@ -11,6 +11,18 @@ You can now download pretrained labels and data from my Google drive [here](http
 3. You can also do a quick evaluation using the provided `./eval_cmu` script
 4. You can view preliminary results [here](CMU_EVAL_RESULTS.md)
 
+**IMPORTANT NOTE:** There is a bug with the old Python version where `multiprocessing` connections are unable to send more than 2 Gb of data. This is fixed in a pull request for new Python versions [here](https://github.com/python/cpython/pull/10305).
+
+Therefore, you may possible run into `MemoryError`s if running on Linux machines with Python versions < 3.8. The fix to this is to modify the `multiprocessing` library's `connection.py` file with the updated file [here](https://github.com/python/cpython/blob/bccacd19fa7b56dcf2fbfab15992b6b94ab6666b/Lib/multiprocessing/connection.py), which is from the aforementioned [pull request](https://github.com/python/cpython/pull/10305).
+
+*It is advised that you create a backup of the old `connection.py` file in case something goes wrong.*
+
+*Example of where to find the file:*
+
+* If using virtual environment: `~/.pyenv/versions/<your_python_version>/lib/python<python_version>/connection.py`
+* Otherwise: `/usr/lib/python<python_version>/multiprocessing`*
+
+
 # Model Zoo
 | Model                | Train config                                                                                                                                                  | Eval config                                                                                                                                                 | Weights                                                                                    | Precalculated results                                                                                                                                  | MPJPE (relative to pelvis), mm |
 |----------------------|:--------------------------------------------------------------------------------------------------------------------------------------------------------------|:------------------------------------------------------------------------------------------------------------------------------------------------------------|:------------------------------------------------------------------------------------------:|:------------------------------------------------------------------------------------------------------------------------------------------------------:|-------------------------------:|
