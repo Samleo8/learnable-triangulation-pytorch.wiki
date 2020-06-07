@@ -1,1 +1,1 @@
-Hi
+The primary purpose of this repository is to extend the capabilities of the algorithm to the CMU dataset, as well as other general datasets.
