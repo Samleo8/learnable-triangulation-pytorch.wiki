@@ -12,14 +12,14 @@ Interestingly, the algorithm worked quite well (visually) despite the transfer f
 
 ### All cameras showing full body
 
-![Pose 1](eval_images/cmu/allfull_0.png)
+![Pose 1](https://raw.githubusercontent.com/Samleo8/learnable-triangulation-pytorch/master/eval_images/cmu/allfull_0.png)
 
-![Pose 2](eval_images/cmu/allfull_1.png)
+![Pose 2](https://raw.githubusercontent.com/Samleo8/learnable-triangulation-pytorch/master/eval_images/cmu/allfull_1.png)
 
 ### Some cameras not showing full body
 
-![Pose 4](eval_images/cmu/truncated_0.png)
+![Pose 3](https://raw.githubusercontent.com/Samleo8/learnable-triangulation-pytorch/master/eval_images/cmu/truncated_0.png)
 
-![Pose 5](eval_images/cmu/truncated_1.png)
+![Pose 4](https://raw.githubusercontent.com/Samleo8/learnable-triangulation-pytorch/master/eval_images/cmu/truncated_1.png)
 
-![Pose 6](eval_images/cmu/truncated_2.png)
+![Pose 5](https://raw.githubusercontent.com/Samleo8/learnable-triangulation-pytorch/master/eval_images/cmu/truncated_2.png)
