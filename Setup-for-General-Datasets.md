@@ -1,6 +1,7 @@
 This document aims to outline how to use the code in the repository herein on a general dataset (could be your own). For examples, see the additional code and documentation for the addition of the [CMU Panoptic Studio](http://domedb.perception.cs.cmu.edu/) dataset at [mvn/datasets/cmu_preprocessing/README.md](https://github.com/Samleo8/learnable-triangulation-pytorch/blob/master/mvn/datasets/cmu_preprocessing/README.md)
 
-Note that this document only entails **testing** on a general dataset. If you would like to use your dataset for training, you can consult the other document [here](TRAINING_ON_GENERAL_DATASET.md).
+Note that this document only entails the setup for a general dataset. The next steps are probably to test or train your dataset; you can consult the other documents for [testing](TESTING_ON_GENERAL_DATASET.md) and [training](TRAINING_ON_GENERAL_DATASET.md) respectively.
+
 
 ## Overview
 
@@ -12,9 +13,9 @@ There are actually 4 main parts that one is required to do before to fully do te
 
 2. Create a subclass of the pytorch `Dataset` class that loads information specific to your dataset, as organised in your npy labels file. This should be in `mvn/datasets/`
 3. Create config files under the `experiments` folder that tell the algorithm how to handle your data.
-4. Updating the train.py file
+4. Updating the `train.py` (or `demo.py`) file
 
-- [Testing on a General Dataset](#testing-on-a-general-dataset)
+- [Setup for a General Dataset](#setup-for-a-general-dataset)
   - [Overview](#overview)
 - [1. Generating the Labels](#1-generating-the-labels)
   - [Requirements](#requirements)
@@ -31,8 +32,10 @@ There are actually 4 main parts that one is required to do before to fully do te
 - [2. Dataset Subclass](#2-dataset-subclass)
 - [3. Config Files](#3-config-files)
 - [4. Modifying main algorithm files](#4-modifying-main-algorithm-files)
-  - [Modifying `train.py`](#modifying-trainpy)
+  - [Modifying `train.py` or `demo.py`](#modifying-trainpy-or-demopy)
   - [Modifying `triangulation.py`](#modifying-triangulationpy)
+
+***
 
 # 1. Generating the Labels
 
@@ -106,6 +109,8 @@ There are 2 inherent parts to this: the algorithm (MRCNN or SSD) to figure out t
 
 This repository does not contain any algorithm to detect persons in the scene. For now, you need to find your own. Popular algorithms include Mask-RCNN (MRCNN) and Single Shot Detectors (SSD). Current SOTA include [Detectron2](https://github.com/facebookresearch/detectron2) and [MM Detection](https://github.com/open-mmlab/mmdetection).
 
+**UPDATE:** I have used detectron to generate BBOXes for the CMU panoptic studio dance dataset [here](https://github.com/Samleo8/detectron2).
+
 The data should ideally be organised by **action/scene** > **camera ID** > **person ID** with a JSON file containing an array of BBOXes in order of frame number.
 
 ### BBOX Labels File
@@ -144,7 +149,9 @@ After setting up your dataset subclass and config files, you need to let the `tr
 
 Moreover, if you are testing using H36M as your pretrained weights, there may be some differences between your dataset and the pretrained one. This may require modifications to the other sections. For example, there may be differences in metric system (mm vs cm), or you may have different axes. See the issues [here](https://github.com/karfly/learnable-triangulation-pytorch/issues/24) and [here](https://github.com/karfly/learnable-triangulation-pytorch/issues/75) for reference.
 
-## Modifying `train.py`
+## Modifying `train.py` or `demo.py`
+
+**NOTE:** If know that you are only performing testing (i.e. you have no ground truth), then you should be modifying `demo.py` instead.
 
 The first thing you need to do is to `import` your [dataset subclass](#2-dataset-subclass) at the top of `train.py`:
 
